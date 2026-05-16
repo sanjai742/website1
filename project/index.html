@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For YOGA MA ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Dancing Script', cursive;
+  background: #000428 !important;
+  background: linear-gradient(135deg, #000428, #004e92) !important;
+  background-attachment: fixed;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+#intro, #sorryPage, #main {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#sorryPage { display:none; }
+#main { display:none; overflow-y:auto; }
+
+h1 { font-size: 3em; }
+.name { color: #ffd700; }
+.question { color: red; font-size:1.5em; }
+
+.forgive {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+#typing {
+  width: 70%;
+  margin: 20px auto;
+  font-size: 1.3em;
+  border-right: 2px solid white;
+  min-height: 60px;
+}
+
+button {
+  padding:10px 20px;
+  border-radius:20px;
+  border:none;
+  background:#1e90ff;
+  color:white;
+  margin:10px;
+  cursor:pointer;
+}
+
+#noBtn { position:absolute; }
+
+#chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 280px;
+  background: white;
+  color: black;
+  border-radius: 15px;
+  padding: 10px;
+  display: none;
+}
+
+.msg {
+  background: #1e90ff;
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  margin: 5px 0;
+  text-align:left;
+}
+
+.user {
+  background: #ddd;
+  color: black;
+  text-align:right;
+}
+
+input {
+  width: 90%;
+  padding: 5px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 5px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from {transform: translateY(0);}
+  to {transform: translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1>THIS IS FOR MY ALAGI YOGA MA 💖</h1>
+  <button onclick="goToSorry()">Click Me 💌</button>
+</div>
+
+<div id="sorryPage">
+  <h1>I AM REALLY SRY YOGA MA... 😔💖</h1>
+  <p class="forgive">Will you forgive me?</p>
+
+  <button onclick="goToMain()">YES ❤️</button>
+  <button id="noBtn">NO 😢</button>
+</div>
+
+<div id="main">
+
+<h1>Hey <span class="name">YOGA</span> ❤️</h1>
+
+<div id="typing"></div>
+
+<p class="question">What is my Date Of Birth?</p>
+<input id="q1"><button onclick="q1f()">Submit</button>
+<div id="e1" style="display:none;font-size:50px;">😘😘</div>
+<div id="m1" style="display:none;"><p> HMM.. paravala eppidiyo ennaoda birthday neyabagam vechiruka... athae mari ennaiyum neyabagam vechiko da dae.. I am really sry una kenji kekuren... pls yeankuda nalla pesu... una na nalla pathupen dae...</p></div>
+
+<p class="question">Namba 4 Digit Password</p>
+<input id="q2"><button onclick="q2f()">Submit</button>
+<div id="e2" style="display:none;font-size:50px;">😊❤️</div>
+<div id="m2" style="display:none;"><p>Indha Number mari nambalum ona irukanum nu asa paduren dae... pls nee yeankitta va.... namba normal la jolly ya pesalam... namba neriya uru suthi pakalam dae... inimay una hurt panna maten di yoga ma ... enna purinchiko dae...pls da...</p></div>
+
+<p class="question">Best memory?</p>
+<input id="q3"><button onclick="q3f()">Submit</button>
+<div id="e3" style="display:none;font-size:50px;">🫠</div>
+<div id="m3" style="display:none;"><p>Namba inum neriya memories create pannanum nu asa paduren dae... namba life la inum face panna vendiyathu neriya iruku dae... so pls yean kuda thirupi va... i know i have hurted you a lot... but ithu tha last time inimay appidi panna maten... dae... na iruken dae unakak....</p></div>
+
+</div>
+
+<!-- 🎵 MUSIC ADDED -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="chat">
+  <div id="chatBox"></div>
+  <input id="chatInput" placeholder="Type here..." onkeypress="sendMsg(event)">
+</div>
+
+<script>
+function goToSorry(){
+  intro.style.display="none";
+  sorryPage.style.display="flex";
+}
+
+function goToMain(){
+  sorryPage.style.display="none";
+  main.style.display="flex";
+  startTyping();
+
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+  music.play();
+}
+
+const text = "Oii yoga ennala suthama happy ya iruka mudiyala di... ennaku romba kastam ma iruku... Na appidi panniruka kudathu tha... I am really sry dae... Yean kuda olunga pesu dae... nanu inimay thapu panna maten... Promise sa... Pls yeankuda pesu dae... Ennaku nee venum dae...";
+let i=0;
+function startTyping(){
+  if(i < text.length){
+    typing.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(startTyping,40);
+  }
+}
+
+noBtn.onmouseover=()=>{
+  noBtn.style.left=Math.random()*window.innerWidth+"px";
+  noBtn.style.top=Math.random()*window.innerHeight+"px";
+};
+
+let count=0;
+function show(e,m){
+  document.getElementById(e).style.display="block";
+  setTimeout(()=>{
+    document.getElementById(e).style.display="none";
+    document.getElementById(m).style.display="block";
+    count++;
+    if(count===3) startChat();
+  },2000);
+}
+
+function q1f(){ if(q1.value.toLowerCase()=="13 may 2007") show("e1","m1"); else alert("Try again"); }
+function q2f(){ if(q2.value=="1327") show("e2","m2"); else alert("Wrong"); }
+function q3f(){ show("e3","m3"); }
+
+let chatStarted=false;
+
+function startChat(){
+  chat.style.display="block";
+  chatBox.innerHTML += '<div class="msg">SORRY YOGA CHELLO... 💔</div>';
+  setTimeout(()=>{
+    chatBox.innerHTML += '<div class="msg">Will you speak to me?</div>';
+  },1500);
+}
+
+function sendMsg(e){
+  if(e.key==="Enter"){
+    const msg = chatInput.value;
+    chatBox.innerHTML += '<div class="msg user">'+msg+'</div>';
+    chatInput.value="";
+
+    if(!chatStarted){
+      setTimeout(()=>{
+        chatBox.innerHTML += '<div class="msg">APPO ENAKKU CALL PANNU DI PESALAM...SRY dae.. 😂❤️</div>';
+      },1000);
+      chatStarted=true;
+    }
+  }
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
